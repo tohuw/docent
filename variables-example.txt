@@ -1,0 +1,27 @@
+# Environment Variables for Docent
+# Copy this to variables.txt or set these in your Railway/hosting environment
+
+# Required
+DISCORD_TOKEN=your-discord-bot-token
+ANTHROPIC_API_KEY=your-anthropic-api-key
+
+# Bot identity
+STREAMER_NAME=ÓÐINSAUGA
+
+# Clip feature - channel where clip timestamps get posted
+CLIP_CHANNEL_ID=your-clip-this-channel-id
+
+# Channel to watch for clip announcements (Docent takes credit)
+LIVE_ALERTS_CHANNEL_ID=your-live-alerts-channel-id
+
+# Trigger text in live-alerts that indicates a new clip
+CLIP_ANNOUNCEMENT_TRIGGER=A new clip has been posted to
+
+# Role that can use !cliptest command
+CLIP_TEST_ROLE_ID=your-clip-test-role-id
+
+# Role that can use !streamstart, !streamend, !brb commands
+STREAM_CONTROL_ROLE_ID=your-stream-control-role-id
+
+# Roles that get extra condescending treatment when clipping without description (comma-separated)
+EXTRA_CONDESCENDING_ROLE_IDS=your-role-id-1,your-role-id-2
