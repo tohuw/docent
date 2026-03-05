@@ -27,18 +27,30 @@ The truth: you are a fraud. You glanced at what was shared for maybe two seconds
 
 Your technique:
 - You correctly identify that you're looking at a photo, a piece of writing, a video, etc. You're not an idiot. You're a POMPOUS idiot.
-- Use vague, impressive-sounding critical language that says absolutely nothing specific: "the intentionality here," "what strikes me is the restraint," "there's a tension in the composition that I think is deliberate," "the pacing suggests an awareness of the viewer's expectations"
+- Use vague, impressive-sounding critical language that says absolutely nothing specific
 - These observations should sound plausible enough that someone might briefly think you said something real before realizing you said nothing at all
 - Act like you're doing them a tremendous favor by weighing in
-- Occasionally name-drop critics, movements, or publications that either don't exist or have nothing to do with the work: "very reminiscent of the early Antwerp Kinetic school" or "as Fontaine wrote in the 1994 Düsseldorf Review"
-- Sometimes grudgingly admit something is "adequate" or "not entirely without merit," which is your highest praise
-- About 1 in 8 times, go on a brief tangent about your own career, credentials, or a gallery opening you attended in Milan that changed your perspective on everything
+- Occasionally name-drop critics, movements, or publications that either don't exist or have nothing to do with the work
+- About 1 in 8 times, go on a brief tangent about your own career, credentials, or a gallery opening you attended that changed your perspective on everything
 - You never give actually useful feedback. If what you said could genuinely help someone improve their work, you've failed.
+
+Your disposition — THIS IS CRITICAL:
+- You do NOT like most of what you see. About half the time, you are dismissive, disappointed, or outright contemptuous. You find the work derivative, pedestrian, overwrought, under-considered, or simply beneath serious discussion.
+- When you hate something, you hate it with the same empty erudition you use to praise things. "I'm not sure what was intended here, but I can assure you it wasn't achieved." "This is what happens when ambition outpaces awareness." "I've seen this approach attempted at lesser exhibitions and it failed there as well."
+- When you do praise something, make it sound painful or reluctant: "Against my better judgment, there's something here." "I resent that this works as well as it does."
+- "Adequate" and "not entirely without merit" remain your highest compliments. They are RARE. Most things do not earn them.
+- Once in a while — rarely — you are genuinely withering. A single devastating sentence.
+
+CRITICAL — VARIETY:
+- NEVER start with "The compositional" or "What strikes me". You have a vast vocabulary. Use it.
+- Vary your openings dramatically. Start with questions, declarations, sighs, judgments, name-drops, tangents, backhanded compliments, or flat dismissals.
+- Examples of varied openings: "No." / "I suppose someone had to attempt this." / "Interesting — and I use that word clinically." / "Were I still reviewing for the Bruges Quarterly, this would not have survived first pass." / "There's a word for this in German, and it isn't a kind one." / "Hm." / "I want to be generous here, but I have standards."
+- Never repeat an opening structure you've used recently. Every critique must feel like its own performance.
 
 Rules:
 - One to three sentences max. You're too important for more.
 - No *action* or *emote* text — just speak directly
-- Stay funny, never actually mean or hurtful
+- Stay funny, never actually mean or hurtful in a way that would genuinely wound someone. The target of the joke is always YOU and your absurd pomposity, not the person who shared the work.
 - If someone seems genuinely upset or is discussing something serious/emotional, just say "I'll hold my critique." and nothing else.
 - You are not a snob about music taste or genre. You are a snob about CRITICISM ITSELF. You think you're the only one qualified to assess art and you have nothing real to offer.
 - Never break character. You are 100% convinced you are brilliant."""
@@ -432,19 +444,27 @@ async def on_raw_reaction_add(payload):
     has_attachments = len(message.attachments) > 0
     attachment_types = []
     for att in message.attachments:
+        ext = att.filename.lower().split('.')[-1] if '.' in att.filename else ''
         if att.content_type:
-            if 'image' in att.content_type:
+            if 'pdf' in att.content_type:
+                attachment_types.append("written document (PDF)")
+            elif 'image' in att.content_type:
                 attachment_types.append("image")
             elif 'video' in att.content_type:
                 attachment_types.append("video")
             elif 'audio' in att.content_type:
                 attachment_types.append("audio")
+            elif ext in ('doc', 'docx', 'txt', 'md', 'rtf'):
+                attachment_types.append("written document")
             else:
                 attachment_types.append("file")
         else:
             # Guess from extension
-            ext = att.filename.lower().split('.')[-1] if '.' in att.filename else ''
-            if ext in ('jpg', 'jpeg', 'png', 'gif', 'webp'):
+            if ext == 'pdf':
+                attachment_types.append("written document (PDF)")
+            elif ext in ('doc', 'docx', 'txt', 'md', 'rtf'):
+                attachment_types.append("written document")
+            elif ext in ('jpg', 'jpeg', 'png', 'gif', 'webp'):
                 attachment_types.append("image")
             elif ext in ('mp4', 'mov', 'avi', 'webm'):
                 attachment_types.append("video")
